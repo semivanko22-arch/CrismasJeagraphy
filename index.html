@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Jeopardy — Своя игра</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Иконка GitHub в верхнем углу.
+     ЗАМЕНИТЕ ССЫЛКУ: впишите адрес своего репозитория ниже,
+     например https://github.com/login/christmas-jeopardy -->
+<a class="github-link" href="https://github.com/ВАШ-ЛОГИН/ВАШ-РЕПОЗИТОРИЙ" target="_blank" rel="noopener" aria-label="Открыть на GitHub">
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+  </svg>
+</a>
+
+<header class="site-header">
+  <h1>Christmas <span>Jeopardy</span></h1>
+  <p class="subtitle">Своя игра для урока английского</p>
+</header>
+
+<!-- Панель счёта: названия команд меняются в script.js, константа TEAMS -->
+<section class="scoreboard" id="scoreboard"></section>
+
+<div class="board-wrap">
+  <main class="board" id="board" aria-label="Табло игры"></main>
+  <p class="hint">Нажмите на клетку с очками, чтобы открыть вопрос. После показа ответа клетка закрывается.</p>
+  <div class="controls">
+    <button type="button" class="btn btn-ghost" id="reset">Начать заново</button>
+  </div>
+</div>
+
+<!-- Окно вопроса: открывается по клику на клетку табло -->
+<div class="modal-overlay hidden" id="question-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Вопрос">
+    <div class="modal-value" id="modal-value"></div>
+    <!-- ЗАМЕНИТЕ ФОТО: картинка к вопросу задаётся в script.js, поле image.
+         Пока там пустая строка, показывается заглушка ниже. -->
+    <div class="modal-image placeholder" id="modal-image"></div>
+    <p class="modal-question" id="modal-question"></p>
+    <div class="modal-answer hidden" id="modal-answer"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<!-- Финальное окно: появляется, когда разыграны все 25 вопросов -->
+<div class="modal-overlay hidden" id="final-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Итоги игры">
+    <div class="modal-value">Игра окончена!</div>
+    <p class="final-text" id="final-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="final-restart">Играть заново</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
